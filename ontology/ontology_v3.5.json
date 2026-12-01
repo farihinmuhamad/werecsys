@@ -1,0 +1,344 @@
+{
+  "ontology_meta": {
+    "version": "3.5.0",
+    "domain": "Golang Education",
+    "purpose": "Pedagogical Vector Space Mapping",
+    "mapping_strategy": "Structural & Semantic",
+    "description": "The ontology for Golang concepts covering thee topics: 1. Variables, Data Types, and Operators; 2 Branching (Conditional Statements); 3. Looping; also including concepts for Program Structure, Type System, Execution Flow, and Control Flow.",
+    "dependencies": "Requires custom mapper to map structural concepts derived from AST to this ontology."
+  },
+"concepts": {
+    "ROOT": {
+      "id": "GO_LANG_ROOT",
+      "children": [
+        {
+          "id": "PROGRAM_STRUCTURE",
+          "name": "Structural Concepts",
+          "children": [
+            { "id": "PACKAGE_DECL", "name": "Package Declaration" },
+            { 
+              "id": "IMPORT_DECL", 
+              "name": "Import Declaration", 
+              "properties": ["single_import", "grouped_import"] 
+            },
+            { 
+              "id": "FUNC_DECLARATION", 
+              "name": "Function Semantics",
+              "children": [
+                { "id": "FUNC_MAIN", "name": "Main Function" },
+                { "id": "FUNC_INIT", "name": "Init Function" },
+                { "id": "FUNC_RECV_PTR", "name": "Method (Pointer Receiver)" },
+                { "id": "FUNC_RECV_VAL", "name": "Method (Value Receiver)" },
+                { "id": "FUNC_VARIADIC", "name": "Variadic Function" },
+                { "id": "FUNC_ANONYMOUS", "name": "Anonymous Function / Lambda" },
+                { "id": "FUNC_REGULAR", "name": "Regular/Custom Function" },
+                { "id": "FUNC_MULTI_RETURN", "name": "Multiple Return Values" },
+                { "id": "FUNC_NAMED_RETURN", "name": "Named Return Values" },
+                { "id": "FUNC_PARAM_DECL", "name": "Function Parameter Declaration" },
+                { "id": "ACTUAL_PARAM", "name": "Actual Parameter (Literal)" },
+                { "id": "ACTUAL_METHOD_PARAM", "name": "Actual Method Parameter (Variable/Expr)" },
+                { "id": "MULTI_PARAM_DECL", "name": "Multiple Parameter Declaration" },
+                { "id": "MULTI_ACTUAL_PARAM", "name": "Multiple Actual Parameters" },
+                { "id": "MULTI_ACTUAL_METHOD_PARAM", "name": "Multiple Variable/Expr Parameters" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TYPE_SYSTEM",
+          "name": "Type System Semantics",
+          "children": [
+            { 
+              "id": "NAMED_TYPES", 
+              "name": "Defined Types", 
+              "children": [
+                { "id": "TYPE_ALIAS", "name": "Type Alias (type A = B)" },
+                { "id": "TYPE_CUSTOM", "name": "Custom Defined Type (Underlying Type)" },
+                { 
+                  "id": "TYPE_STRUCT", 
+                  "name": "Struct Definition",
+                  "children": [
+                    { "id": "TYPE_EMBEDDING", "name": "Struct Embedding (Composition)" }
+                  ]
+                },
+                { 
+                  "id": "TYPE_INTERFACE", 
+                  "name": "Interface Definition", 
+                  "children": [
+                    { "id": "EMPTY_INTERFACE", "name": "Empty Interface (interface{})" },
+                    { "id": "NON_EMPTY_INTERFACE", "name": "Behavioral Interface" }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "COLLECTION_TYPES",
+              "name": "Collection Types",
+              "children": [
+                { "id": "TYPE_ARRAY", "name": "Array Type (Fixed Length)" },
+                { "id": "TYPE_SLICE", "name": "Slice Type (Dynamic)" },
+                { "id": "TYPE_MAP", "name": "Map Type (Key-Value)" }
+              ]
+            },
+            { 
+              "id": "CHANNEL_TYPE", 
+              "name": "Channel Semantics", 
+              "children": [
+                  { "id": "CHAN_BIDIRECTIONAL", "name": "Bidirectional Channel" },
+                  { "id": "CHAN_SEND_ONLY", "name": "Send-Only Channel" },
+                  { "id": "CHAN_RECV_ONLY", "name": "Receive-Only Channel" }
+              ]
+            },
+            { "id": "TYPE_POINTER", "name": "Pointer Semantics" },
+            { "id": "TYPE_FUNCTION", "name": "Function as a Type" },
+            { "id": "TYPE_PARAMETER", "name": "Generics / Type Parameters" },
+            { 
+              "id": "PRIMITIVE_TYPES", 
+              "name": "Primitive Data Concepts", 
+              "children": [
+                  { "id": "TYPE_INT", "name": "Integer Types" },
+                  { "id": "TYPE_FLOAT", "name": "Floating Point Types" },
+                  { "id": "TYPE_BOOL", "name": "Boolean Type" },
+                  { "id": "TYPE_STRING", "name": "String Type" },
+                  { "id": "TYPE_ERROR", "name": "Error Interface Type" },
+                  { "id": "TYPE_BYTE_RUNE", "name": "Byte/Rune Types" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "STATEMENTS",
+          "name": "Execution Flow Concepts",
+          "children": [
+            { 
+              "id": "DECLARATION_STMT", 
+              "name": "Variable Definitions", 
+              "children": [
+                { "id": "SHORT_VAR_DECL", "name": "Short Variable Declaration" },
+                { "id": "VAR_KEYWORD_DECL", "name": "Var Keyword Variable Declaration" },
+                { "id": "GROUPED_VAR_DECL", "name": "Block Variable Declaration (var (...))" },
+                { "id": "MULTI_VAR_DECL", "name": "Multi-Variable Declaration" },
+                { "id": "EXPLICIT_TYPING", "name": "Explicit Type Declaration (var x int)" },
+                { "id": "TYPE_INFERENCE", "name": "Type Inference (var x = val)" },
+                { "id": "CONST_DECL", "name": "Constant Declaration" },
+                { "id": "GROUPED_CONST_DECL", "name": "Block Constant Declaration (const (...))" },
+                { "id": "MULTI_CONST_DECL", "name": "Multi-Constant Declaration" },
+                { "id": "CONST_IOTA", "name": "Iota Identifier" },
+                { "id": "UNTYPED_CONSTANT", "name": "Untyped Constant" }
+              ]
+            },
+            { 
+              "id": "ASSIGNMENT_OPS", 
+              "name": "Assignment Semantics", 
+              "children": [
+                { "id": "ASSIGN_SIMPLE", "name": "Simple Assignment (=)" },
+                { "id": "ASSIGN_MULTI", "name": "Multi-Variable Assignment (a, b = ...)" },
+                { "id": "ASSIGN_OP_ADD", "name": "Add Assignment (+=)" },
+                { "id": "ASSIGN_OP_SUB", "name": "Sub Assignment (-=)" },
+                { "id": "ASSIGN_OP_MUL", "name": "Mul Assignment (*=)" },
+                { "id": "INC_STMT", "name": "Increment Statement (++)" },
+                { "id": "DEC_STMT", "name": "Decrement Statement (--)" }
+              ]
+            },
+            { 
+              "id": "CONTROL_FLOW", 
+              "name": "Branching & Looping", 
+              "children": [
+                { 
+                  "id": "IF_BLOCK", 
+                  "name": "If Logic", 
+                  "children": [
+                    { "id": "IF_WITH_INIT", "name": "If with Initialization" },
+                    { "id": "IF_ELSE", "name": "Else Branch" },
+                    { "id": "IF_ELSE_IF", "name": "Else If Chain" }
+                  ]
+                },
+                { 
+                  "id": "LOOP_CONSTRUCTS", 
+                  "name": "Iteration Semantics", 
+                  "children": [
+                    { "id": "FOR_C_STYLE", "name": "Three-component For Loop" },
+                    { "id": "FOR_WHILE_STYLE", "name": "Condition-only For Loop" },
+                    { "id": "FOR_INFINITE", "name": "Infinite Loop" },
+                    { 
+                      "id": "FOR_RANGE", 
+                      "name": "Range Iteration", 
+                      "children": [
+                        { "id": "RANGE_SLICE", "name": "Range over Slice/Array" },
+                        { "id": "RANGE_MAP", "name": "Range over Map" },
+                        { "id": "RANGE_CHAN", "name": "Range over Channel" }
+                      ]
+                    }
+                  ]
+                },
+                { 
+                  "id": "SWITCH_BLOCK", 
+                  "name": "Switch Logic", 
+                  "children": [
+                    { "id": "SWITCH_WITH_INIT", "name": "Switch with Initialization" },
+                    { "id": "SWITCH_CONDITIONLESS", "name": "Conditionless Switch (if-else alternative)" },
+                    { "id": "SWITCH_MULTI_CASE", "name": "Multiple Cases in one branch" },
+                    { "id": "SWITCH_EXPR", "name": "Expression Switch" },
+                    { "id": "SWITCH_TYPE", "name": "Type Switch (Polymorphism)" },
+                    { "id": "CASE_DEFAULT", "name": "Default Case" },
+                    { "id": "CASE_CLAUSE", "name": "Case Branch" },
+                    { "id": "FALLTHROUGH_STMT", "name": "Fallthrough Keyword" }
+                  ]
+                },
+                { 
+                  "id": "JUMP_STMTS", 
+                  "name": "Jump Statements", 
+                  "children": [
+                    { "id": "BREAK_STMT", "name": "Break Statement" },
+                    { "id": "CONTINUE_STMT", "name": "Continue Statement" },
+                    { "id": "GOTO_STMT", "name": "Goto Statement" }
+                  ]
+                }
+              ]
+            },
+            { 
+              "id": "CONCURRENCY_FLOW", 
+              "name": "Concurrency Control", 
+              "children": [
+                { "id": "GO_STMT", "name": "Goroutine Creation" },
+                { "id": "SELECT_STMT", "name": "Select Block (Multiplexing)" },
+                { "id": "SEND_STMT", "name": "Channel Send Operation" },
+                { "id": "DEFER_STMT", "name": "Defer Execution" }
+              ]
+            },
+            { 
+              "id": "RETURN_FLOW", 
+              "name": "Return Semantics", 
+              "children": [
+                { "id": "RETURN_NONE", "name": "Bare Return" },
+                { "id": "RETURN_VALUE", "name": "Return with Value" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "EXPRESSIONS",
+          "name": "Expression & Operator Concepts",
+          "children": [
+            { 
+              "id": "BINARY_OPS", 
+              "name": "Binary Operations", 
+              "children": [
+                { "id": "LOGICAL_AND", "name": "Logical AND (&&)" },
+                { "id": "LOGICAL_OR", "name": "Logical OR (||)" },
+                { "id": "COMPARISON_EQ", "name": "Equality Check (==)" },
+                { "id": "COMPARISON_NEQ", "name": "Inequality Check (!=)" },
+                { "id": "COMPARISON_LSS", "name": "Less Than (<)" },
+                { "id": "COMPARISON_GTR", "name": "Greater Than (>)" },
+                { "id": "COMPARISON_LEQ", "name": "Less or Equal (<=)" },
+                { "id": "COMPARISON_GEQ", "name": "Greater or Equal (>=)" },
+                { "id": "STRING_CONCAT", "name": "String Concatenation (+)" },
+                { "id": "MATH_ADD", "name": "Addition (+)" },
+                { "id": "MATH_SUB", "name": "Subtraction (-)" },
+                { "id": "MATH_MUL", "name": "Multiplication (*)" },
+                { "id": "MATH_DIV", "name": "Division (/)" },
+                { "id": "MATH_MOD", "name": "Modulo/Remainder (%)" },
+                { "id": "BITWISE_OP", "name": "Bitwise Operations" }
+              ]
+            },
+            { 
+              "id": "UNARY_OPS", 
+              "name": "Unary Operations", 
+              "children": [
+                { "id": "ADDRESS_OF", "name": "Address Operation (&)" },
+                { "id": "DEREFERENCE", "name": "Pointer Dereference (*)" },
+                { "id": "CHAN_RECV_EXPR", "name": "Channel Receive Expression (<-)" },
+                { "id": "NOT_OP", "name": "Logical NOT (!)" }
+              ]
+            },
+            { 
+              "id": "CALL_SEMANTICS", 
+              "name": "Function Calls", 
+              "children": [
+                { 
+                  "id": "STD_LIB_CALLS", 
+                  "name": "Standard Library Calls", 
+                  "children": [
+                    { "id": "STD_IO_PRINT", "name": "fmt.Print* (Output)" },
+                    { "id": "STD_IO_SCAN", "name": "fmt.Scan* (Input)" },
+                    { "id": "STD_IO_FORMAT", "name": "fmt.Sprint* (Formatting)" },
+                    { "id": "STD_STRINGS_UTIL", "name": "strings Package Utility" },
+                    { "id": "STD_MATH_UTIL", "name": "math Package Utility" }
+                  ]
+                },
+                { 
+                  "id": "BUILTIN_CALL", 
+                  "name": "Built-in Function Call", 
+                  "children": [
+                    { "id": "CALL_MAKE", "name": "make() Allocation" },
+                    { "id": "CALL_NEW", "name": "new() Allocation" },
+                    { "id": "CALL_LEN", "name": "len() Inspection" },
+                    { "id": "CALL_CAP", "name": "cap() Inspection" },
+                    { "id": "CALL_APPEND", "name": "append() Operation" },
+                    { "id": "CALL_PANIC", "name": "panic() Invocation" },
+                    { "id": "CALL_RECOVER", "name": "recover() Invocation" },
+                    { "id": "CALL_CLOSE", "name": "close() Channel" },
+                    { "id": "CALL_DELETE", "name": "delete() Map Key" },
+                    { "id": "CALL_COPY", "name": "copy() Slice" }
+                  ]
+                },
+                { "id": "TYPE_CONVERSION", "name": "Type Conversion Call" },
+                { "id": "TYPE_ASSERTION", "name": "Type Assertion (x.(T))" },
+                { "id": "CALL_CUSTOM", "name": "Custom/Local Function Call" }
+              ]
+            },
+            { 
+              "id": "LITERAL_VALUES", 
+              "name": "Literals", 
+              "children": [
+                { 
+                  "id": "COMPOSITE_LITERALS", 
+                  "name": "Composite Instantiation", 
+                  "children": [
+                    { "id": "LIT_STRUCT", "name": "Struct Literal" },
+                    { "id": "LIT_ARRAY", "name": "Array Literal" },
+                    { "id": "LIT_SLICE", "name": "Slice Literal" },
+                    { "id": "LIT_MAP", "name": "Map Literal" }
+                  ]
+                },
+                { 
+                  "id": "BASIC_LIT", 
+                  "name": "Basic Literal", 
+                  "children": [
+                     { "id": "LIT_NIL", "name": "Nil Literal" },
+                     { "id": "LIT_INT", "name": "Integer Literal" },
+                     { "id": "LIT_FLOAT", "name": "Float Literal" },
+                     { "id": "LIT_STRING", "name": "String Literal" },
+                     { "id": "LIT_CHAR", "name": "Rune/Char Literal" },
+                     { "id": "LIT_BOOL", "name": "Boolean Literal" }
+                  ]
+                },
+                { "id": "FUNC_LIT", "name": "Function Literal (Anonymous)" },
+                { "id": "STRING_FORMAT_VERB", "name": "String Formatting Verb (%s, %d, dll)" }
+              ]
+            },
+            { 
+              "id": "INDEX_EXPR", 
+              "name": "Index Expressions", 
+              "children": [
+                { "id": "INDEX_SLICE_ACCESS", "name": "Slice/Array Indexing (arr[i])" },
+                { "id": "INDEX_MAP_ACCESS", "name": "Map Key Access (map[k])" },
+                { "id": "SLICE_EXPR", "name": "Slicing Operation (arr[i:j])" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "IDENTIFIER_SEMANTICS",
+          "name": "Identifier Properties",
+          "children": [
+            { "id": "ID_EXPORTED", "name": "Exported Identifier (Public)" },
+            { "id": "ID_UNEXPORTED", "name": "Unexported Identifier (Private)" },
+            { "id": "ID_BLANK", "name": "Blank Identifier (_)" },
+            { "id": "VARIABLE", "name": "Variable/Identifier Value" }
+          ]
+        }
+      ]
+    }
+  }
+}
